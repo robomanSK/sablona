@@ -62,11 +62,11 @@
               date_default_timezone_set('Europe/Bratislava');
               $time = date("H");
               if ($time < 12) {
-                echo "<h3>Dobré ráno</h3>";
+                echo "<h3>Dobré ráno je $time hodín</h3>";
               } else if ($time < 18) {
-                echo "<h3>Dobrý deň</h3>";
+                echo "<h3>Dobrý deň je $time hodín</h3>";
               } else {
-                echo "<h3>Dobrý večer</h3>";
+                echo "<h3>Dobrý večer je $time hodín</h3>";
               }
             ?>
           </div>
