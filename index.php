@@ -58,7 +58,17 @@
       <section class="container">
         <div class="row">
           <div class="col-100 text-center">
-              <p><strong><em>Elit culpa id mollit irure sit. Ex ut et ea esse culpa officia ea incididunt elit velit veniam qui. Mollit deserunt culpa incididunt laborum commodo in culpa.</em></strong></p>
+              <?php
+              date_default_timezone_set('Europe/Bratislava');
+              $time = date("H");
+              if ($time < 12) {
+                echo "<h3>Dobré ráno</h3>";
+              } else if ($time < 18) {
+                echo "<h3>Dobrý deň</h3>";
+              } else {
+                echo "<h3>Dobrý večer</h3>";
+              }
+            ?>
           </div>
         </div>
       </section>
