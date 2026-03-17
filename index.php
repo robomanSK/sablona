@@ -1,4 +1,10 @@
-<?php include 'includes/header.php'; ?>
+<?php
+$pageTitle  = 'Domov';
+$activePage = 'domov';
+$extraCss   = ['css/slider.css'];
+$extraJs    = ['js/slider.js'];
+include 'includes/header.php';
+?>
     
     <main>
       <section class="slides-container">

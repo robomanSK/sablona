@@ -57,6 +57,10 @@ header{
 .main-menu li:hover a{
  text-decoration: underline;
 }
+.main-menu li a.active{
+  font-weight: bold;
+  text-decoration: underline;
+}
 .hamburger{
   display: none;
 }

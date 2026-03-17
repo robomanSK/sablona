@@ -27,7 +27,9 @@
     </div>
   </footer>
 
+    <?php foreach ($extraJs as $js): ?>
+    <script src="<?php echo htmlspecialchars($js); ?>"></script>
+    <?php endforeach; ?>
     <script src="js/menu.js"></script>
-    <script src="js/slider.js"></script>
 </body>
 </html>
