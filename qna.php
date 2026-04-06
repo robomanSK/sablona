@@ -1,5 +1,5 @@
 <?php
-$pageTitle  = 'Q&A';
+$pageKey   = 'qna';
 $activePage = 'qna';
 $extraCss   = ['css/accordion.css', 'css/banner.css'];
 $extraJs    = ['js/accordion.js'];

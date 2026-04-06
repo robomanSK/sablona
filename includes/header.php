@@ -1,5 +1,8 @@
 <?php
-$pageTitle = $pageTitle ?? 'Moja stránka';
+require_once __DIR__ . '/../functions.php';
+
+$pageKey   = $pageKey   ?? pathinfo($_SERVER['PHP_SELF'], PATHINFO_FILENAME);
+$pageTitle = getPageTitle($pageKey, $pageTitle ?? 'Moja stránka');
 $extraCss  = $extraCss  ?? [];
 $activePage = $activePage ?? '';
 ?>

@@ -1,5 +1,5 @@
 <?php
-$pageTitle  = 'Domov';
+$pageKey   = 'index';
 $activePage = 'domov';
 $extraCss   = ['css/slider.css'];
 $extraJs    = ['js/slider.js'];

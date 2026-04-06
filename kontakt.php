@@ -1,5 +1,5 @@
 <?php
-$pageTitle  = 'Kontakt';
+$pageKey   = 'kontakt';
 $activePage = 'kontakt';
 $extraCss   = ['css/form.css', 'css/banner.css'];
 $extraJs    = [];

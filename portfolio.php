@@ -1,5 +1,5 @@
 <?php
-$pageTitle  = 'Portfólio';
+$pageKey   = 'portfolio';
 $activePage = 'portfolio';
 $extraCss   = ['css/portfolio.css', 'css/banner.css'];
 $extraJs    = [];
