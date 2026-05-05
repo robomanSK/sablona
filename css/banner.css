@@ -8,4 +8,21 @@ section.banner{
     display: flex;
     flex-direction: row;
     align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+section.banner .container {
+    width: 100%;
+    padding: 0 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+section.banner h1 {
+    margin: 0;
+    text-align: center;
   }

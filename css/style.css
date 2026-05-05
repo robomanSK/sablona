@@ -65,6 +65,12 @@ header{
   display: none;
 }
 
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
 /*ŠTÝLY PRE LAYOUT*/
 .container{
   padding:3% 10% 3% 10%;

@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 $pageKey   = 'portfolio';
 $activePage = 'portfolio';
 $extraCss   = ['css/portfolio.css', 'css/banner.css'];

@@ -1,8 +1,29 @@
 <?php
+session_start();
+
+use App\Classes\QnA;
+
+require_once 'config.php';
+require_once 'classes/Database.php';
+require_once 'classes/QnA.php';
+
 $pageKey   = 'qna';
 $activePage = 'qna';
 $extraCss   = ['css/accordion.css', 'css/banner.css'];
 $extraJs    = ['js/accordion.js'];
+
+// Inicializuj QnA triedu a nacitaj otazky
+$qnaInstance = new QnA();
+$questionsLoaded = $qnaInstance->loadQuestions();
+
+// Ziskaj otazky
+$questions = $qnaInstance->getQuestions();
+
+// Fallback na staticke otazky ak databaza nie je dostupna
+if (!$questionsLoaded || empty($questions)) {
+    include "otazky.php";
+}
+
 include 'includes/header.php';
 ?>
 
@@ -20,13 +41,27 @@ include 'includes/header.php';
       </div>
     </section>
       <section class="container">
-        <?php include "otazky.php"; ?>
-        <?php for ($i = 0; $i < count($otazky); $i++) { ?>
-          <div class="accordion">
-            <div class="question"><?php echo $otazky[$i]; ?></div>
-            <div class="answer"><?php echo $odpovede[$i]; ?></div>
-          </div>
-        <?php } ?>
+        <?php 
+          if ($questionsLoaded && is_array($questions)) {
+              // Prepad z databazy
+              foreach ($questions as $item) {
+                  echo '<div class="accordion">';
+                  echo '<div class="question">' . htmlspecialchars($item['question'], ENT_QUOTES, 'UTF-8') . '</div>';
+                  echo '<div class="answer">' . htmlspecialchars($item['answer'], ENT_QUOTES, 'UTF-8') . '</div>';
+                  echo '</div>';
+              }
+          } else if (isset($otazky) && is_array($otazky)) {
+              // Fallback na staticke otazky z otazky.php
+              for ($i = 0; $i < count($otazky); $i++) {
+                  echo '<div class="accordion">';
+                  echo '<div class="question">' . htmlspecialchars($otazky[$i], ENT_QUOTES, 'UTF-8') . '</div>';
+                  echo '<div class="answer">' . htmlspecialchars($odpovede[$i], ENT_QUOTES, 'UTF-8') . '</div>';
+                  echo '</div>';
+              }
+          } else {
+              echo '<p class="text-center">Žiadne otázky nie sú dostupné.</p>';
+          }
+        ?>
       </section>
   </main>
 

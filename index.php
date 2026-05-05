@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 $pageKey   = 'index';
 $activePage = 'domov';
 $extraCss   = ['css/slider.css'];
